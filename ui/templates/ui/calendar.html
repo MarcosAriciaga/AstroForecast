@@ -1,0 +1,32 @@
+{% extends "ui/base.html" %}
+{% block title %}Calendario{% endblock %}
+{% block content %}
+<h1>Calendario ({{ month }})</h1>
+
+<form method="get" class="grid">
+  <label>Latitud <input name="lat" value="{{lat}}" step="0.0001" required></label>
+  <label>Longitud <input name="lon" value="{{lon}}" step="0.0001" required></label>
+  <label>Mes <input type="month" name="month" value="{{month}}"></label>
+  <label>Actividad
+    <select name="activity">
+      <option value="day" {% if activity == "day" %}selected{% endif %}>Día</option>
+      <option value="night" {% if activity == "night" %}selected{% endif %}>Noche</option>
+    </select>
+  </label>
+  <button type="submit" class="btn">Actualizar</button>
+</form>
+
+<div class="calendar-grid">
+  {% for d in days %}
+    <div class="cell {% if d.final %}{% if d.final >= 80 %}excelente{% elif d.final >= 50 %}aceptable{% else %}malo{% endif %}{% else %}error{% endif %}">
+      <div class="date">{{ d.date|slice:"-2:" }}</div>
+      {% if d.final %}
+        <div class="score">{{ d.final }}</div>
+        <div class="tag">{{ d.label }}</div>
+      {% else %}
+        <div class="tag error">—</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "ui/base.html" %}
+{% block title %}Puntaje actual{% endblock %}
+{% block content %}
+<h1>Puntaje actual</h1>
+
+<form method="get" class="grid">
+  <label>Latitud <input name="lat" value="{{lat}}" step="0.0001" required></label>
+  <label>Longitud <input name="lon" value="{{lon}}" step="0.0001" required></label>
+  <label>Fecha <input type="date" name="date" value="{{date}}"></label>
+  <label>Actividad
+    <select name="activity">
+      <option value="day" {% if activity == "day" %}selected{% endif %}>Día</option>
+      <option value="night" {% if activity == "night" %}selected{% endif %}>Noche</option>
+    </select>
+  </label>
+  <button type="submit" class="btn">Actualizar</button>
+</form>
+
+<div class="score-card">
+  <div class="score-circle {% if label == 'Excelente' %}excelente{% elif label == 'Aceptable' %}aceptable{% else %}malo{% endif %}">
+    {{ final }}
+  </div>
+  <div>
+    <div class="label">Calidad: <strong>{{ label }}</strong></div>
+    <div class="muted">Factor dominante: {{ dominant }}</div>
+  </div>
+</div>
+
+<div class="factors">
+  <div class="chip">Nubosidad: <b>{{ scores.cloud }}</b></div>
+  <div class="chip">Lluvia: <b>{{ scores.rain }}</b></div>
+  <div class="chip">Viento: <b>{{ scores.wind }}</b></div>
+  <div class="chip">Térmico: <b>{{ scores.temp }}</b></div>
+  <div class="chip">Luna: <b>{{ scores.moon }}</b></div>
+  <div class="chip">Horas útiles: <b>{{ scores.hours }}</b></div>
+</div>
+
+<a class="btn outline" href="{% url 'ui:calendar' %}?lat={{lat}}&lon={{lon}}&activity={{activity}}">
+  Ver calendario del mes
+</a>
+{% endblock %}
